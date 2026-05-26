@@ -1,3 +1,3 @@
-from core import Watcher
+from .core import Watcher
 
 __all__ = ["Watcher"]

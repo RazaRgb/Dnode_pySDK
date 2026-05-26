@@ -41,3 +41,8 @@ class HardwarePoller:
 
     def get_latest_stats(self):
         return self.stats
+
+    def stop(self):
+        self._stop_event.set()
+        if self.thread.is_alive():
+            self.thread.join(timeout=self.interval + 1.0)
